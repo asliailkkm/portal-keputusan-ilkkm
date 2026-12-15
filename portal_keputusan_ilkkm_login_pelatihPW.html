@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Keputusan Peperiksaan ILKKM Sungai Buloh - Tanpa Jumlah NGS</title>
+<style>
+:root{--blue:#164b8f;--blue2:#2563eb;--ink:#172033;--muted:#64748b;--line:#dbe2ea;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 24px;display:flex;gap:14px;align-items:center}
+.logo{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-weight:bold;font-size:11px}
+h1{font-size:19px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;padding:14px 24px;background:#edf2fa}
+nav button,.btn{border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer}
+nav button{background:#fff;color:var(--blue)}nav button.active,.primary{background:var(--blue2);color:white}
+main{max-width:1180px;margin:24px auto;padding:0 18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 2px 8px #0f172a08}
+h2{font-size:20px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+textarea,input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:12px;font:14px Arial;background:white}
+textarea{min-height:190px;resize:vertical;font-family:Consolas,monospace;font-size:12px}
+input{max-width:520px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{background:#e8eef8;color:#1e3a5f}.danger{background:#fee2e2;color:#991b1b}
+.note{background:#eff6ff;border-left:4px solid var(--blue2);padding:12px 14px;border-radius:6px;font-size:13px;line-height:1.5;margin:14px 0}
+.status{margin-top:12px;font-size:13px;font-weight:bold}.ok{color:#15803d}.err{color:#b91c1c}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid var(--line);padding:8px;text-align:left;white-space:nowrap}th{background:#eff4fb}
+.tablewrap{overflow:auto;margin-top:14px}.hidden{display:none!important}
+.loginbox{max-width:520px;margin:8px auto}.loginbox input{max-width:none}.loginbox .btn{width:100%}.authmsg{font-size:13px;margin-top:10px;font-weight:bold}.resulthead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.slip{position:relative;isolation:isolate;max-width:850px;margin:18px auto;background:white;padding:28px 34px;border:1px solid var(--line);overflow:hidden}.slip>*:not(.watermark){position:relative;z-index:1}.watermark{position:absolute!important;z-index:0!important;left:50%;top:48%;transform:translate(-50%,-50%);width:390px;max-height:430px;object-fit:contain;opacity:.075;pointer-events:none}.official-logo{max-height:74px;max-width:110px;object-fit:contain;display:block;margin:0 auto 7px}.settingsgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.settingsgrid input{max-width:none}
+.sliphead{text-align:center;border-bottom:2px solid #111;padding-bottom:12px}
+.sliphead .crest{font-size:12px;color:#555;margin-bottom:8px}
+.sliphead h2{font-size:17px;margin:5px}.sliphead p{margin:5px;font-size:13px;font-weight:bold}
+.sliptitle{text-align:center;padding:14px 0;border-bottom:1px solid #111;font-weight:bold;line-height:1.6}
+.details{display:grid;grid-template-columns:190px 14px 1fr;gap:8px 5px;margin:22px 0;font-size:13px}
+.details strong{font-weight:bold}
+.slip table{font-size:12px}.slip th,.slip td{padding:8px}.summary{margin-top:22px;line-height:2;font-size:13px;font-weight:bold}
+.slipfoot{border-top:1px solid #111;margin-top:22px;padding-top:18px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 28px}
+@media print{body{background:#fff}.no-print,header,nav,footer{display:none!important}main{margin:0;padding:0;max-width:none}.panel{display:none!important}#slipPanel{display:block!important;border:0;margin:0;padding:0}.slip{border:0;margin:0 auto;padding:12mm 13mm;max-width:none;min-height:270mm}.slip table{font-size:11px}.sliphead h2{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="logo">ILKKM</div><div><h1>PORTAL KEPUTUSAN PEPERIKSAAN</h1><p>ILKKM Sungai Buloh · Program Diploma Pengimejan Perubatan</p></div></header>
+<nav class="no-print">
+<button id="studentTab" class="active" onclick="showTab('student')">Semakan Pelatih</button>
+<button id="adminTab" onclick="showTab('admin')">Admin · Import Data</button>
+</nav>
+<main>
+<section id="studentPanel" class="panel">
+<div class="loginbox">
+<h2>Log Masuk Pelatih</h2><p class="muted">Masukkan nombor matrik dan kata laluan untuk melihat slip keputusan sendiri.</p>
+<div id="loginFields">
+<label for="loginMatric">No. Matrik</label><input id="loginMatric" autocomplete="username" placeholder="Contoh: DPMI 2/2025(07)-0001">
+<label for="loginPassword">Kata Laluan</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan kata laluan">
+<div class="actions"><button class="btn primary" onclick="studentLogin()">Log Masuk</button></div>
+</div>
+<div id="changePasswordFields" class="hidden">
+<h3>Tukar Kata Laluan</h3><p class="muted">Ini log masuk pertama. Sila cipta kata laluan baharu sebelum melihat keputusan.</p>
+<label for="newPassword">Kata laluan baharu</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="Minimum 8 aksara">
+<label for="confirmPassword">Sahkan kata laluan baharu</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Masukkan sekali lagi">
+<div class="actions"><button class="btn primary" onclick="saveNewPassword()">Simpan Kata Laluan</button><button class="btn" onclick="cancelPasswordChange()">Batal</button></div>
+</div>
+<div id="searchMessage" class="authmsg"></div>
+<p class="muted">Password sementara: 4 digit terakhir nombor matrik + 4 digit terakhir No. KP. Contoh: 0001 + 0496 = 00010496.</p>
+</div>
+</section>
+<section id="adminPanel" class="panel hidden">
+<h2>Admin · Import Data Secara Pukal</h2>
+<p class="muted">Puan boleh copy semua baris data terus daripada Excel dan paste sekali sahaja. Tidak perlu isi seorang demi seorang.</p>
+<h3>Tetapan Slip Keputusan</h3>
+<div class="settingsgrid">
+ <div><label for="academicSession">Sesi Akademik</label><input id="academicSession" placeholder="SESI AKADEMIK SESI JULAI - DISEMBER 2026"></div>
+ <div><label for="studySession">Sesi Pengajian</label><input id="studySession" placeholder="TAHUN 1 SEMESTER II"></div>
+ <div><label for="logoUpload">Logo rasmi ILKKM (PNG/JPG)</label><input id="logoUpload" type="file" accept="image/png,image/jpeg,image/webp"></div>
+</div>
+<div class="actions"><button class="btn primary" onclick="saveSettings()">Simpan Tetapan Slip</button><button class="btn" onclick="removeLogo()">Buang Logo</button></div>
+<div id="settingsMessage" class="status"></div>
+<div class="note"><b>Akaun pelatih:</b> Username ialah nombor matrik. Password sementara ialah 4 digit terakhir nombor matrik + 4 digit terakhir No. KP. Pelatih wajib menukar password pada log masuk pertama. <b>Nota:</b> ini prototaip setempat; password disimpan dalam browser dan bukan sistem keselamatan server. <br><br><b>Cara copy dari Excel:</b> Pilih semua baris pelatih bersama 21 kolum data (BIL hingga CATATAN), tekan Ctrl+C, kemudian paste ke ruang di bawah. Baris tajuk/header boleh disertakan — portal akan cuba mengabaikannya secara automatik.</div>
+<label for="pasteData">Paste data Excel di sini (Ctrl+V)</label>
+<textarea id="pasteData" placeholder="Paste jadual Excel di sini. Setiap baris pelatih perlu mengandungi: BIL, NAMA, NO KP, NO MATRIK, 6 pasangan GRED/NILAI GRED, JUMLAH NGS, PNGS, PNGK, STATUS, CATATAN."></textarea>
+<div class="actions">
+<button class="btn primary" onclick="importPasted()">Import Semua Data</button>
+<button class="btn" onclick="document.getElementById('pasteData').value=''">Kosongkan ruang</button>
+<button class="btn" onclick="exportBackup()">Muat turun backup JSON</button>
+<button class="btn danger" onclick="clearAll()">Padam semua rekod dalam browser</button>
+</div>
+<div id="importMessage" class="status"></div>
+<div class="note">Turutan kolum yang dijangka: BIL, NAMA, NO KP, NO MATRIK, kemudian GRED dan NILAI GRED bagi MITE 2093, MITE 2123, MIMS 2103, MIMP 2112, MICP 2132, MICP 2143, diikuti PNGS, PNGK, STATUS dan CATATAN. Jika fail Excel masih ada kolum JUMLAH NGS, portal akan mengabaikannya secara automatik.</div>
+<div class="resulthead"><h3>Rekod yang telah diimport</h3><span id="recordCount" class="muted">0 pelatih</span></div>
+<div class="tablewrap"><table><thead><tr><th>BIL</th><th>NAMA</th><th>NO MATRIK</th><th>PNGS</th><th>PNGK</th><th>STATUS</th></tr></thead><tbody id="recordsBody"></tbody></table></div>
+</section>
+<section id="slipPanel" class="hidden">
+<div class="no-print actions" style="max-width:850px;margin:0 auto 10px"><button class="btn" onclick="logoutStudent()">Log Keluar</button><button class="btn primary" onclick="window.print()">Cetak / Simpan PDF</button></div>
+<div class="slip" id="slip">
+<img class="watermark" id="watermarkLogo" alt="">
+<div class="sliphead"><img id="slipLogo" class="official-logo hidden" alt="Logo rasmi ILKKM"><div class="crest" id="logoPlaceholder">[LOGO RASMI ILKKM]</div><h2>ILKKM SUNGAI BULOH</h2><p>PROGRAM DIPLOMA PENGIMEJAN PERUBATAN</p></div>
+<div class="sliptitle">SLIP KEPUTUSAN PEPERIKSAAN<br>PEPERIKSAAN AKHIR SEMESTER<br><span id="slipSession">[SESI AKADEMIK]</span></div>
+<div class="details" id="studentDetails"></div>
+<table><thead><tr><th>BIL</th><th>KURSUS</th><th>KOD KURSUS</th><th>GRED</th><th>NILAI GRED</th></tr></thead><tbody id="slipSubjects"></tbody></table>
+<div class="summary" id="slipSummary"></div>
+<div class="slipfoot"><p id="printDate">TARIKH : __________________</p><i>Sijil ini adalah cetakan komputer, tandatangan tidak diperlukan</i></div>
+</div></section>
+</main>
+<footer>Prototaip setempat untuk ujian sahaja · Data dan kata laluan disimpan dalam browser komputer ini sahaja.</footer>
+<script>
+const SUBJECTS=[
+ ["MEDICAL IMAGING TECHNIQUE & IMAGE EVALUATION II","MITE 2093"],
+ ["MEDICAL IMAGING TECHNIQUE & IMAGE EVALUATION III","MITE 2123"],
+ ["MEDICAL IMAGING SCIENCES II","MIMS 2103"],
+ ["MEDICAL IMAGING PATHOLOGY I","MIMP 2112"],
+ ["CLINICAL PRACTICE II","MICP 2132"],
+ ["CLINICAL PRACTICE III","MICP 2143"]
+];
+const KEY="ilkkm_results_bulk_v1";
+const SETTINGS_KEY="ilkkm_slip_settings_v1";
+const PASSWORD_KEY="ilkkm_student_passwords_v1";
+let pendingStudent=null;
+let loggedInStudent=null;
+let settings=loadSettings();
+let records=load();
+function loadSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{"academic":"SESI AKADEMIK SESI JULAI - DISEMBER 2026","study":"TAHUN 1 SEMESTER II","logo":""}')}catch(e){return {academic:"SESI AKADEMIK SESI JULAI - DISEMBER 2026",study:"TAHUN 1 SEMESTER II",logo:""}}}
+function applySettings(){
+ document.getElementById("academicSession").value=settings.academic||"";
+ document.getElementById("studySession").value=settings.study||"";
+ document.getElementById("slipSession").textContent=settings.academic||"[SESI AKADEMIK]";
+ const logo=document.getElementById("slipLogo"),mark=document.getElementById("watermarkLogo"),placeholder=document.getElementById("logoPlaceholder");
+ if(settings.logo){logo.src=settings.logo;logo.classList.remove("hidden");placeholder.classList.add("hidden");mark.src=settings.logo;mark.classList.remove("hidden");}
+ else{logo.classList.add("hidden");placeholder.classList.remove("hidden");mark.classList.add("hidden");}
+}
+function saveSettings(){
+ settings.academic=document.getElementById("academicSession").value.trim();
+ settings.study=document.getElementById("studySession").value.trim();
+ localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));applySettings();
+ const m=document.getElementById("settingsMessage");m.className="status ok";m.textContent="Tetapan slip berjaya disimpan dalam browser ini.";
+}
+function removeLogo(){settings.logo="";localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));applySettings();document.getElementById("settingsMessage").textContent="Logo telah dibuang.";}
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("logoUpload").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const reader=new FileReader();reader.onload=()=>{settings.logo=reader.result;localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));applySettings();const m=document.getElementById("settingsMessage");m.className="status ok";m.textContent="Logo dimuat naik untuk slip dalam browser ini."};reader.readAsDataURL(f);
+ });
+});
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(records));renderRecords()}
+function showTab(tab){
+ document.getElementById("studentPanel").classList.toggle("hidden",tab!=="student");
+ document.getElementById("adminPanel").classList.toggle("hidden",tab!=="admin");
+ document.getElementById("slipPanel").classList.add("hidden");
+ document.getElementById("studentTab").classList.toggle("active",tab==="student");
+ document.getElementById("adminTab").classList.toggle("active",tab==="admin");
+}
+function norm(s){return (s||"").trim().replace(/\s+/g," ").toUpperCase()}
+function parseRows(text){
+ const lines=text.replace(/\r/g,"").split("\n").filter(x=>x.trim());
+ const out=[];
+ for(const line of lines){
+   const c=line.split("\t").map(x=>x.trim());
+   if(c.length<20) continue;
+   // Skip header rows; real data rows begin with a numeric BIL and have a matric value.
+   if(!/^\d+$/.test(c[0]) || !c[3] || /NO MATRIK/i.test(c[3])) continue;
+   // Terima dua format Excel:
+   // A) 21 kolum: termasuk JUMLAH NGS sebelum PNGS.
+   // B) 20 kolum: JUMLAH NGS telah dibuang; PNGS terus selepas subjek keenam.
+   const hasJumlahNGS = c.length >= 21 && /^-?\d+(?:[.,]\d+)?$/.test((c[16]||"").replace(/,/g,""));
+   const summaryStart = hasJumlahNGS ? 17 : 16;
+   const r={bil:c[0],name:c[1],ic:c[2],matric:c[3],subjects:[],
+     pngs:c[summaryStart]||"",pngk:c[summaryStart+1]||"",
+     status:c[summaryStart+2]||"",note:c[summaryStart+3]||""};
+   for(let i=0;i<6;i++) r.subjects.push({grade:c[4+i*2]||"",value:c[5+i*2]||""});
+   out.push(r);
+ }
+ return out;
+}
+function importPasted(){
+ const msg=document.getElementById("importMessage");
+ const incoming=parseRows(document.getElementById("pasteData").value);
+ if(!incoming.length){msg.className="status err";msg.textContent="Tiada baris data dibaca. Pastikan copy jadual daripada Excel dengan semua kolum BIL hingga CATATAN (21 kolum).";return}
+ const map=new Map(records.map(r=>[norm(r.matric),r]));
+ incoming.forEach(r=>map.set(norm(r.matric),r));
+ records=[...map.values()];
+ save();
+ msg.className="status ok";msg.textContent=`Berjaya import ${incoming.length} rekod pelatih. Jumlah rekod unik sekarang: ${records.length}.`;
+}
+function renderRecords(){
+ document.getElementById("recordCount").textContent=records.length+" pelatih";
+ document.getElementById("recordsBody").innerHTML=records.map(r=>`<tr><td>${esc(r.bil)}</td><td>${esc(r.name)}</td><td>${esc(r.matric)}</td><td>${esc(r.pngs)}</td><td>${esc(r.pngk)}</td><td>${esc(r.status)}</td></tr>`).join("");
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function lastFourDigits(value){const digits=String(value||"").replace(/\D/g,"");return digits.slice(-4).padStart(4,"0");}
+function initialPassword(r){return lastFourDigits(r.matric)+lastFourDigits(r.ic);}
+function getPasswordStore(){try{return JSON.parse(localStorage.getItem(PASSWORD_KEY)||"{}")}catch(e){return {}}}
+function studentLogin(){
+ const matric=norm(document.getElementById("loginMatric").value);
+ const password=document.getElementById("loginPassword").value;
+ const msg=document.getElementById("searchMessage");
+ const r=records.find(x=>norm(x.matric)===matric);
+ if(!matric||!password){msg.className="authmsg err";msg.textContent="Sila isi nombor matrik dan kata laluan.";return;}
+ if(!r){msg.className="authmsg err";msg.textContent="Rekod tidak dijumpai. Sila semak nombor matrik.";return;}
+ const store=getPasswordStore(), saved=store[matric];
+ if(!saved){
+   if(password!==initialPassword(r)){msg.className="authmsg err";msg.textContent="Kata laluan sementara tidak tepat.";return;}
+   pendingStudent=r;
+   document.getElementById("loginFields").classList.add("hidden");
+   document.getElementById("changePasswordFields").classList.remove("hidden");
+   msg.className="authmsg ok";msg.textContent="Log masuk pertama berjaya. Sila tukar kata laluan.";
+   return;
+ }
+ if(password!==saved){msg.className="authmsg err";msg.textContent="Kata laluan tidak tepat.";return;}
+ loggedInStudent=r;msg.textContent="";showSlip(r);
+}
+function saveNewPassword(){
+ const msg=document.getElementById("searchMessage");
+ const a=document.getElementById("newPassword").value,b=document.getElementById("confirmPassword").value;
+ if(!pendingStudent){msg.className="authmsg err";msg.textContent="Sesi tukar kata laluan tidak sah. Sila log masuk semula.";return;}
+ if(a.length<8){msg.className="authmsg err";msg.textContent="Kata laluan baharu mesti sekurang-kurangnya 8 aksara.";return;}
+ if(a!==b){msg.className="authmsg err";msg.textContent="Kata laluan tidak sepadan.";return;}
+ const store=getPasswordStore();store[norm(pendingStudent.matric)]=a;localStorage.setItem(PASSWORD_KEY,JSON.stringify(store));
+ loggedInStudent=pendingStudent;pendingStudent=null;showSlip(loggedInStudent);
+}
+function cancelPasswordChange(){pendingStudent=null;document.getElementById("changePasswordFields").classList.add("hidden");document.getElementById("loginFields").classList.remove("hidden");document.getElementById("newPassword").value="";document.getElementById("confirmPassword").value="";document.getElementById("searchMessage").textContent="";}
+function logoutStudent(){loggedInStudent=null;pendingStudent=null;document.getElementById("loginMatric").value="";document.getElementById("loginPassword").value="";document.getElementById("newPassword").value="";document.getElementById("confirmPassword").value="";document.getElementById("changePasswordFields").classList.add("hidden");document.getElementById("loginFields").classList.remove("hidden");document.getElementById("searchMessage").textContent="";showTab("student");}
+function showSlip(r){
+ applySettings();
+ document.getElementById("studentPanel").classList.add("hidden");
+ document.getElementById("adminPanel").classList.add("hidden");
+ document.getElementById("slipPanel").classList.remove("hidden");
+ document.getElementById("studentTab").classList.remove("active");
+ document.getElementById("adminTab").classList.remove("active");
+ document.getElementById("studentDetails").innerHTML=[
+ ["SESI PENGAJIAN",settings.study||"[ISI SESI PENGAJIAN]"],
+ ["NAMA",r.name],["NO. MATRIK",r.matric],["NO. KAD PENGENALAN",r.ic]
+ ].map(x=>`<strong>${esc(x[0])}</strong><span>:</span><strong>${esc(x[1])}</strong>`).join("");
+ document.getElementById("slipSubjects").innerHTML=SUBJECTS.map((s,i)=>`<tr><td>${i+1}.</td><td>${esc(s[0])}</td><td>${esc(s[1])}</td><td>${esc(r.subjects[i].grade)}</td><td>${esc(r.subjects[i].value)}</td></tr>`).join("");
+ document.getElementById("slipSummary").innerHTML=[
+ ["PNGS",r.pngs],["PNGK",r.pngk],["KEPUTUSAN",r.status],["CATATAN",r.note]
+ ].map(x=>`${esc(x[0])} &nbsp;&nbsp;&nbsp; : &nbsp; ${esc(x[1])}`).join("<br>");
+ document.getElementById("printDate").textContent="TARIKH : "+new Date().toLocaleDateString("ms-MY");
+}
+function exportBackup(){
+ const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="backup_keputusan_ilkkm.json";a.click();URL.revokeObjectURL(a.href);
+}
+function clearAll(){if(confirm("Padam semua rekod yang disimpan dalam browser ini?")){records=[];save();document.getElementById("importMessage").textContent="Semua rekod telah dipadam dari browser ini."}}
+renderRecords();
+applySettings();
+</script>
+</body></html>
